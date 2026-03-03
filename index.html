@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Dry Ice Course Manager v8A</title>
+<style>
+:root{--bg1:#f3f4f7;--bg2:#e9ecf3;--t:#111827;--m:#6b7280;--g:rgba(255,255,255,.62);--gs:rgba(255,255,255,.55);--sh:0 8px 24px rgba(0,0,0,.08);--r:16px;--rb:18px;}
+*{box-sizing:border-box}body{margin:0;padding:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Hiragino Sans","Noto Sans JP";color:var(--t);
+background:radial-gradient(1200px 700px at 15% 10%, rgba(59,130,246,.12), transparent 55%),
+radial-gradient(1000px 650px at 85% 25%, rgba(139,92,246,.12), transparent 55%),
+linear-gradient(180deg,var(--bg1),var(--bg2));-webkit-font-smoothing:antialiased}
+.app{max-width:980px;margin:0 auto;padding-bottom:150px}
+.glass{background:var(--g);border:1px solid var(--gs);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--sh);border-radius:var(--r)}
+.row{display:flex;align-items:center;gap:10px}.wrap{flex-wrap:wrap}.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(17,24,39,.10);background:rgba(255,255,255,.75);white-space:nowrap}
+.btn{appearance:none;border:none;border-radius:var(--rb);padding:10px 14px;font-size:13px;font-weight:900;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.btn:active{transform:scale(.96)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.bpri{color:#fff;background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(139,92,246,.92));box-shadow:0 10px 22px rgba(17,24,39,.18)}
+.bgh{color:var(--t);background:rgba(255,255,255,.72);border:1px solid rgba(17,24,39,.10)}
+.bdg{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:999px;background:rgba(17,24,39,.06);border:1px solid rgba(17,24,39,.08);font-size:12px;white-space:nowrap}
+.top{padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}.dot{width:14px;height:14px;border-radius:6px;background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(139,92,246,.95));box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.tt{font-size:14px;font-weight:900}.sub{font-size:11px;color:var(--m);margin-top:2px}
+.sec{margin-top:12px}.card{padding:12px}
+.ta{width:100%;min-height:150px;padding:12px;border-radius:14px;border:1px solid rgba(17,24,39,.12);background:rgba(255,255,255,.82);outline:none}
+.ta:focus{border-color:rgba(59,130,246,.35);box-shadow:0 0 0 4px rgba(59,130,246,.10)}
+.val{margin-top:10px;padding:10px 12px;border-radius:14px;border:1px dashed rgba(17,24,39,.16);background:rgba(255,255,255,.55);font-size:12px;color:var(--m);white-space:pre-wrap;line-height:1.35}
+.val.ok{border-color:rgba(16,185,129,.40);background:rgba(16,185,129,.08);color:rgba(16,185,129,.95)}
+.val.err{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.08);color:rgba(185,28,28,.95)}
+.tabs{margin-top:10px;padding:10px;display:flex;gap:8px;align-items:center;overflow:auto}
+.dtab{min-width:48px;padding:10px 0;border:none;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid rgba(17,24,39,.10);font-weight:900;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.dtab.on{color:#fff;background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(139,92,246,.92));border-color:transparent}
+.seg{display:flex;padding:6px;gap:6px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(17,24,39,.10);box-shadow:0 8px 18px rgba(0,0,0,.06)}
+.sbtn{border:none;border-radius:999px;padding:9px 12px;font-size:12px;font-weight:900;cursor:pointer;background:transparent;color:var(--m)}
+.sbtn.on{color:#fff;background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(139,92,246,.92));box-shadow:0 10px 20px rgba(17,24,39,.18)}
+.tool{padding:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:1px solid rgba(17,24,39,.10);background:rgba(255,255,255,.72);box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.search input{border:none;outline:none;background:transparent;font-size:13px;width:100%}
+.gtabs{padding:10px;display:flex;gap:8px;align-items:center;overflow:auto}
+.gtab{min-width:64px;padding:10px 12px;border:none;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid rgba(17,24,39,.10);font-weight:1000;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.08);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.gtab.on{color:#fff;background:linear-gradient(135deg,rgba(59,130,246,.95),rgba(139,92,246,.92));border-color:transparent}
+.gcnt{font-size:12px;font-weight:1000;padding:4px 8px;border-radius:999px;border:1px solid rgba(17,24,39,.10);background:rgba(255,255,255,.75);color:var(--m)}
+.gtab.on .gcnt{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.18);color:#fff}
+.col{border-radius:var(--r);background:rgba(255,255,255,.58);border:1px solid rgba(17,24,39,.08);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;min-height:320px}
+.chead{padding:10px;border-bottom:1px solid rgba(17,24,39,.08);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ct{font-weight:1000;font-size:13px}.cm{font-size:12px;color:var(--m);display:flex;flex-direction:column;gap:4px;align-items:flex-end;text-align:right}
+.cbody{padding:10px;display:flex;flex-direction:column;gap:10px}
+.ul{display:flex;flex-wrap:wrap;gap:8px}
+.uch{border:none;cursor:pointer;border-radius:999px;padding:10px 12px;background:rgba(255,255,255,.85);border:1px solid rgba(17,24,39,.10);box-shadow:0 10px 22px rgba(0,0,0,.10);font-weight:1000;display:flex;align-items:center;gap:8px}
+.mt{font-size:11px;color:var(--m);padding:4px 8px;border-radius:999px;border:1px solid rgba(17,24,39,.10);background:rgba(255,255,255,.75)}
+.sel{box-shadow:0 10px 22px rgba(0,0,0,.10),0 0 0 4px rgba(59,130,246,.12);border-color:rgba(59,130,246,.40)}
+.item{background:rgba(255,255,255,.85);border:1px solid rgba(17,24,39,.10);border-radius:16px;box-shadow:0 10px 22px rgba(0,0,0,.10);padding:10px}
+.itop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.it{font-weight:1000;font-size:14px}.meta{font-size:11px;color:var(--m);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;border:1px solid rgba(17,24,39,.10);background:rgba(255,255,255,.75);font-size:11px;color:var(--m)}
+.grid{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv{border-radius:14px;border:1px solid rgba(17,24,39,.08);background:rgba(255,255,255,.70);padding:8px 10px}
+.k{font-size:11px;color:var(--m)}.v{margin-top:4px;font-size:13px;font-weight:1000}
+.batch{padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.footer{position:fixed;left:14px;right:14px;bottom:14px;max-width:980px;margin:0 auto;z-index:10;padding:12px;pointer-events:none}
+.footer .glass{pointer-events:auto;padding:12px}
+.tots{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.tot{padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.65);border:1px solid rgba(17,24,39,.10)}
+.tk{font-size:11px;color:var(--m)}.tv{margin-top:4px;font-weight:1000;font-size:13px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;padding:10px 12px;border-radius:999px;background:rgba(17,24,39,.92);color:#fff;font-size:12px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;box-shadow:0 12px 26px rgba(0,0,0,.25);z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+</style></head>
+<body><div class="app">
+<header class="top glass">
+  <div class="brand"><div class="dot"></div><div><div class="tt">Dry Ice Course Manager</div><div class="sub">v8A（グループタブ＋検索＋合計）</div></div></div>
+  <div class="row wrap">
+    <div id="pSh" class="pill">shime_size: ?</div>
+    <div id="pBin" class="pill">bin: ALL</div>
+    <div id="pJs" class="pill">JS: ...</div>
+  </div>
+</header>
+
+<div class="tabs glass" id="dayTabs">
+  <button class="dtab" data-day="mon">月</button><button class="dtab" data-day="tue">火</button><button class="dtab" data-day="wed">水</button><button class="dtab" data-day="thu">木</button><button class="dtab" data-day="fri">金</button>
+  <span class="sp"></span><span class="bdg" id="weekId">週ID: ----</span>
+  <button class="btn bgh" id="wkReset">週リセット</button>
+  <button class="btn bpri" id="saveDay">保存</button>
+</div>
+<div class="hint">直近1週のみ保持（週跨ぎで全削除）。保存は端末内（localStorage）のみ。移動/削除/復活は<b>1便 or 2便</b>フィルタ中のみ（混在事故防止）。</div>
+
+<section class="sec glass card">
+  <div class="row">
+    <div><div class="tt">CSV入力</div><div class="sub">写真→手打ちCSV化 → ここに貼り付け</div></div>
+    <span class="sp"></span>
+    <button class="btn bpri" id="load">CSV読込</button>
+    <button class="btn bgh" id="clear">クリア</button>
+  </div>
+  <textarea id="csv" class="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"
+  placeholder="例：&#10;shime_size,30&#10;course,bin,shime,cut&#10;501,1,1,8&#10;505,2,0,10"></textarea>
+  <div id="stat" class="val">起動中…</div>
+</section>
+
+<section class="sec glass">
+  <div class="tool">
+    <div class="seg" id="binSeg">
+      <button class="sbtn on" data-bin="ALL">ALL</button><button class="sbtn" data-bin="1">1便</button><button class="sbtn" data-bin="2">2便</button>
+    </div>
+    <button class="btn bgh" id="togDel">削除を表示</button>
+    <div class="search">🔎 <input id="q" placeholder="検索（例: 501 / 62 / bin1）"></div>
+  </div>
+
+  <div class="gtabs" id="gTabs">
+    <button class="gtab on" data-g="U">未振分 <span class="gcnt" id="cU">0</span></button>
+    <button class="gtab" data-g="A">A <span class="gcnt" id="cA">0</span></button>
+    <button class="gtab" data-g="B">B <span class="gcnt" id="cB">0</span></button>
+    <button class="gtab" data-g="C">C <span class="gcnt" id="cC">0</span></button>
+    <button class="gtab" data-g="D">D <span class="gcnt" id="cD">0</span></button>
+    <button class="gtab" data-g="E">E <span class="gcnt" id="cE">0</span></button>
+    <button class="gtab" data-g="DEL">削除 <span class="gcnt" id="cDEL">0</span></button>
+  </div>
+
+  <div class="batch">
+    <div class="row wrap">
+      <span class="bdg">選択 <span id="sel">0</span></span>
+      <button class="btn bgh" id="selAll">全選択</button>
+      <button class="btn bgh" id="selClr">解除</button>
+      <span class="bdg">範囲</span>
+      <button class="btn bgh" id="rgStart">起点</button>
+      <button class="btn bgh" id="rgPick">範囲選択</button>
+    </div>
+    <div class="row wrap">
+      <button class="btn bgh" data-m="U" id="mU">未振分へ</button>
+      <button class="btn bgh" data-m="A" id="mA">Aへ</button>
+      <button class="btn bgh" data-m="B" id="mB">Bへ</button>
+      <button class="btn bgh" data-m="C" id="mC">Cへ</button>
+      <button class="btn bgh" data-m="D" id="mD">Dへ</button>
+      <button class="btn bgh" data-m="E" id="mE">Eへ</button>
+      <button class="btn bpri" id="del">削除</button>
+      <button class="btn bgh" id="res">復活</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec"><div class="col" id="col">
+  <div class="chead">
+    <div><div class="ct" id="colT">未振分</div><div class="hint" id="colH">未振分はコースのみ（タップで選択/解除）。</div></div>
+    <div class="cm">
+      <div>件数 <span class="mono" id="n">0</span></div>
+      <div>DRY <span class="mono" id="dry">0ケース+0バラ</span></div>
+      <div>蓄冷 <span class="mono" id="cool">0枚 / キャリア0ケース</span></div>
+    </div>
+  </div>
+  <div class="cbody" id="body"></div>
+</div></section>
+</div>
+
+<div class="footer"><div class="glass">
+  <div class="row"><div class="label">表示中 合計</div><span class="sp"></span><span class="bdg" id="safe">安全</span></div>
+  <div class="tots">
+    <div class="tot"><div class="tk">ドライアイス</div><div class="tv" id="sumDry">0ケース + 0バラ</div></div>
+    <div class="tot"><div class="tk">蓄冷材</div><div class="tv" id="sumCool">0枚 / キャリア 0ケース（floor）</div></div>
+  </div>
+</div></div>
+
+<div class="toast" id="toast">OK</div>
+
+<script>
+(()=>{"use strict";
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>Array.from(e.querySelectorAll(s));
+const pSh=$("#pSh"),pBin=$("#pBin"),pJs=$("#pJs"),csv=$("#csv"),stat=$("#stat"),q=$("#q");
+const weekId=$("#weekId"),dayTabs=$("#dayTabs"),gTabs=$("#gTabs"),binSeg=$("#binSeg");
+const body=$("#body"),colT=$("#colT"),colH=$("#colH"),n=$("#n"),dry=$("#dry"),cool=$("#cool");
+const sumDry=$("#sumDry"),sumCool=$("#sumCool"),safe=$("#safe"),toast=$("#toast"),sel=$("#sel");
+const STORAGE="dry-ice-course-manager:v8A",GROUPS=["U","A","B","C","D","E","DEL"];
+const GL={U:"未振分",A:"A",B:"B",C:"C",D:"D",E:"E",DEL:"削除"};
+const st={day:"mon",weekId:"",sh:null,bin:"ALL",g:"U",showDel:false,items:[],sel:new Set(),range:null};
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const monOf=d=>{const x=new Date(d),w=x.getDay(),diff=(w===0?-6:1-w);x.setDate(x.getDate()+diff);x.setHours(0,0,0,0);return x};
+const week=d=>ymd(monOf(d));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const tmsg=m=>{toast.textContent=m;toast.classList.add("on");setTimeout(()=>toast.classList.remove("on"),1100)};
+const setStat=(cls,msg)=>{stat.className="val"+(cls?(" "+cls):"");stat.textContent=msg};
+const coolSheets=c=> (c>=501&&c<=510)?60:(c>=601&&c<=619)?50:(c>=621&&c<=648)?40:0;
+const dryTot=it=>{const b=st.sh||0,total=it.shime*b+it.cut;return {total,cases:b?Math.floor(total/b):0,bara:b?(total%b):0}};
+const coolTot=it=>{const s=coolSheets(it.course);return {sheets:s,car:Math.floor(s/20)}};
+const locked=()=>st.bin==="ALL";
+const matchSearch=it=>{const s=(q.value||"").trim().toLowerCase(); if(!s) return true; return (`${it.course} bin${it.bin} shime${it.shime} cut${it.cut}`).toLowerCase().includes(s)};
+const showIt=it=>{
+  if(it.deleted && !st.showDel) return false;
+  if(st.bin!=="ALL" && it.bin!==st.bin) return false;
+  if(st.g==="DEL") return it.deleted===true;
+  if(it.deleted) return false;
+  return it.group===st.g;
+};
+const updateCounts=()=>{
+  const cnt={U:0,A:0,B:0,C:0,D:0,E:0,DEL:0};
+  for(const it of st.items){
+    if(st.bin!=="ALL" && it.bin!==st.bin) continue;
+    if(it.deleted) cnt.DEL++; else cnt[it.group]=(cnt[it.group]||0)+1;
+  }
+  for(const g of GROUPS){const el=$("#c"+g); if(el) el.textContent=String(cnt[g]||0);}
+};
+const render=()=>{
+  pBin.textContent=`bin: ${st.bin==="ALL"?"ALL":st.bin}`;
+  pSh.textContent=`shime_size: ${st.sh??"?"}`;
+  colT.textContent=GL[st.g]||"—";
+  colH.textContent=(st.g==="U")?"未振分はコースのみ（タップで選択/解除）。検索は選択対象の絞り込み。":(st.g==="DEL")?"削除済み（復活は選択して「復活」）。":"タップで選択/解除（カード側で解除可）。ヘッダに合計。";
+  $("#togDel").textContent=st.showDel?"削除を非表示":"削除を表示";
+  safe.textContent=locked()?"安全（ALL表示は移動/削除ロック）":`切り上げ禁止 / ${st.bin}便フィルタ中（混在防止）`;
+  sel.textContent=String(st.sel.size);
+  // enable/disable
+  const hasSel=st.sel.size>0,lk=locked();
+  ["mU","mA","mB","mC","mD","mE","del","res"].forEach(id=>{const b=$("#"+id); if(b) b.disabled=lk||!hasSel;});
+  updateCounts();
+
+  const vis=st.items.filter(it=>showIt(it)&&matchSearch(it));
+  let dt=0,cs=0;
+  for(const it of vis){dt+=dryTot(it).total; cs+=coolTot(it).sheets;}
+  const base=st.sh||0,cc=base?Math.floor(dt/base):0,bb=base?(dt%base):0,car=Math.floor(cs/20);
+  n.textContent=String(vis.length);
+  dry.textContent=`${cc}ケース+${bb}バラ`;
+  cool.textContent=`${cs}枚 / キャリア${car}ケース`;
+  sumDry.textContent=`${cc}ケース + ${bb}バラ`;
+  sumCool.textContent=`${cs}枚 / キャリア ${car}ケース（floor）`;
+
+  body.innerHTML="";
+  if(st.g==="U"){
+    const ul=document.createElement("div"); ul.className="ul";
+    for(const it of vis){
+      const b=document.createElement("button");
+      b.className="uch"+(st.sel.has(it.id)?" sel":"");
+      b.dataset.id=it.id;
+      b.innerHTML=`<span>${it.course}</span><span class="mt">bin${it.bin}</span><span class="mt">〆:${it.shime}</span><span class="mt">cut:${it.cut}</span>`;
+      ul.appendChild(b);
+    }
+    body.appendChild(ul);
+  }else{
+    for(const it of vis){
+      const d=dryTot(it),c=coolTot(it);
+      const el=document.createElement("div");
+      el.className="item"+(st.sel.has(it.id)?" sel":"");
+      el.dataset.id=it.id;
+      el.innerHTML=`<div class="itop"><div class="it">${it.course}</div><div class="meta">
+        <span class="tag">bin${it.bin}</span><span class="tag">〆:${it.shime}</span><span class="tag">cut:${it.cut}</span>${it.deleted?'<span class="tag">削除</span>':''}
+      </div></div>
+      <div class="grid">
+        <div class="kv"><div class="k">総個数（基準:${st.sh??"?"}）</div><div class="v">${d.total}</div></div>
+        <div class="kv"><div class="k">ケース＋バラ</div><div class="v">${d.cases}ケース + ${d.bara}バラ</div></div>
+        <div class="kv"><div class="k">蓄冷材</div><div class="v">${c.sheets}枚</div></div>
+        <div class="kv"><div class="k">キャリア（floor）</div><div class="v">${c.car}ケース</div></div>
+      </div>`;
+      body.appendChild(el);
+    }
+    if(vis.length===0){const e=document.createElement("div");e.className="val";e.textContent="表示対象なし（検索/便/削除表示/グループを確認）";body.appendChild(e);}
+  }
+};
+const toggle=id=>{st.sel.has(id)?st.sel.delete(id):st.sel.add(id);render()};
+const clearSel=()=>{st.sel.clear();st.range=null;render()};
+const parse=text=>{
+  const lines=text.replace(/\r/g,"").split("\n").map(s=>s.trim()).filter(Boolean);
+  if(lines.length<2) throw Error("CSVが短すぎます");
+  const f=lines[0].split(",").map(s=>s.trim());
+  if(f[0]!=="shime_size") throw Error("1行目は shime_size,25/30");
+  const sh=Number(f[1]); if(!(sh===25||sh===30)) throw Error("shime_sizeは25/30のみ");
+  const h=lines[1].split(",").map(s=>s.trim()).join(",");
+  if(h!=="course,bin,shime,cut") throw Error("2行目は course,bin,shime,cut");
+  const rows=[];
+  for(let i=2;i<lines.length;i++){
+    const p=lines[i].split(",").map(s=>s.trim()); if(p.length!==4) continue;
+    const course=Number(p[0]),bin=String(p[1]),shime=Number(p[2]),cut=Number(p[3]);
+    if(!Number.isFinite(course)||course<=0) continue;
+    if(!(bin==="1"||bin==="2")) continue;
+    if(!Number.isFinite(shime)||shime<0) continue;
+    if(!Number.isFinite(cut)||cut<0) continue;
+    rows.push({course,bin,shime,cut});
+  }
+  if(!rows.length) throw Error("有効行がありません");
+  return {sh,rows};
+};
+const saveStore=()=>localStorage.setItem(STORAGE,JSON.stringify({weekId:st.weekId,day:st.day,sh:st.sh,items:st.items}));
+const loadStore=()=>{
+  try{const raw=localStorage.getItem(STORAGE); if(!raw) return;
+    const o=JSON.parse(raw); if(o.weekId && o.weekId!==week(new Date())){localStorage.removeItem(STORAGE); return;}
+    st.weekId=o.weekId||st.weekId; st.day=o.day||st.day; st.sh=o.sh??st.sh; st.items=Array.isArray(o.items)?o.items:st.items;
+  }catch(e){}
+};
+const dayKey=day=>`${STORAGE}:day:${st.weekId}:${day}`;
+const saveDay=()=>{localStorage.setItem(dayKey(st.day),JSON.stringify({sh:st.sh,items:st.items})); tmsg("保存しました"); saveStore();};
+const loadDay=day=>{const raw=localStorage.getItem(dayKey(day)); if(!raw) return false; try{const o=JSON.parse(raw); st.sh=o.sh??st.sh; st.items=Array.isArray(o.items)?o.items:st.items; return true;}catch(e){return false;}};
+
+$("#load").addEventListener("click",()=>{
+  try{
+    const {sh,rows}=parse(csv.value); st.sh=sh;
+    const map=new Map(st.items.map(it=>[`${it.course}|${it.bin}`,it]));
+    st.items=rows.map(r=>{const prev=map.get(`${r.course}|${r.bin}`); return {id:prev?.id||uid(),course:r.course,bin:r.bin,shime:r.shime,cut:r.cut,group:prev?.group||"U",deleted:prev?.deleted||false};});
+    clearSel(); saveStore();
+    setStat("ok",`読み込みOK ✅\nshime_size=${sh} / 行数=${rows.length}`);
+    tmsg("CSV読込OK"); render();
+  }catch(e){setStat("err","エラー: "+e.message); tmsg("CSVエラー");}
+});
+$("#clear").addEventListener("click",()=>{csv.value="";tmsg("クリア")});
+$("#togDel").addEventListener("click",()=>{st.showDel=!st.showDel;render()});
+
+gTabs.addEventListener("click",(ev)=>{const b=ev.target.closest(".gtab"); if(!b) return;
+  st.g=b.dataset.g; $$(".gtab",gTabs).forEach(x=>x.classList.toggle("on",x===b)); clearSel(); render();
+});
+binSeg.addEventListener("click",(ev)=>{const b=ev.target.closest(".sbtn"); if(!b) return;
+  st.bin=b.dataset.bin; $$(".sbtn",binSeg).forEach(x=>x.classList.toggle("on",x===b)); clearSel(); render();
+});
+q.addEventListener("input",()=>render());
+
+body.addEventListener("click",(ev)=>{const n=ev.target.closest("[data-id]"); if(!n) return; toggle(n.dataset.id);});
+
+$("#selAll").addEventListener("click",()=>{const vis=st.items.filter(it=>showIt(it)&&matchSearch(it)); for(const it of vis) st.sel.add(it.id); tmsg("全選択"); render();});
+$("#selClr").addEventListener("click",()=>{clearSel(); tmsg("解除");});
+$("#rgStart").addEventListener("click",()=>{const vis=st.items.filter(it=>showIt(it)&&matchSearch(it)); if(!vis.length){tmsg("対象なし"); return;}
+  st.range=st.sel.size?Array.from(st.sel)[0]:vis[0].id; st.sel.add(st.range); tmsg("起点セット"); render();
+});
+$("#rgPick").addEventListener("click",()=>{const vis=st.items.filter(it=>showIt(it)&&matchSearch(it)); if(!vis.length){tmsg("対象なし"); return;}
+  if(!st.range){tmsg("起点を先に"); return;}
+  const a=vis.findIndex(x=>x.id===st.range); if(a<0){tmsg("起点が表示外"); return;}
+  const end=Array.from(st.sel).slice(-1)[0]||vis[vis.length-1].id;
+  const b=vis.findIndex(x=>x.id===end); if(b<0){tmsg("終点不明"); return;}
+  const s=Math.min(a,b),e=Math.max(a,b); for(let i=s;i<=e;i++) st.sel.add(vis[i].id); tmsg("範囲選択"); render();
+});
+$$("[data-m]").forEach(btn=>btn.addEventListener("click",()=>{
+  if(locked()){tmsg("ALL表示はロック"); return;}
+  if(!st.sel.size){tmsg("未選択"); return;}
+  const g=btn.dataset.m;
+  for(const id of Array.from(st.sel)){
+    const it=st.items.find(x=>x.id===id); if(!it||it.deleted) continue; it.group=g;
+  }
+  tmsg("移動:"+GL[g]); render();
+}));
+$("#del").addEventListener("click",()=>{
+  if(locked()){tmsg("ALL表示はロック"); return;}
+  for(const id of Array.from(st.sel)){const it=st.items.find(x=>x.id===id); if(it) it.deleted=true;}
+  tmsg("削除"); render();
+});
+$("#res").addEventListener("click",()=>{
+  if(locked()){tmsg("ALL表示はロック"); return;}
+  let n=0;
+  for(const id of Array.from(st.sel)){const it=st.items.find(x=>x.id===id); if(it&&it.deleted){it.deleted=false; it.group="U"; n++;}}
+  tmsg(n?"復活":"復活なし"); render();
+});
+dayTabs.addEventListener("click",(ev)=>{const b=ev.target.closest(".dtab"); if(!b) return;
+  st.day=b.dataset.day; $$(".dtab",dayTabs).forEach(x=>x.classList.toggle("on",x===b)); loadDay(st.day); clearSel(); render(); saveStore();
+});
+$("#saveDay").addEventListener("click",()=>saveDay());
+$("#wkReset").addEventListener("click",()=>{
+  if(!confirm("週データを全削除します。よろしいですか？")) return;
+  const keys=[]; for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i); if(k && k.startsWith(STORAGE)) keys.push(k);}
+  keys.forEach(k=>localStorage.removeItem(k));
+  st.items=[]; st.sh=null; clearSel(); setStat("", "週リセットしました。CSVを貼り付けて「CSV読込」。"); tmsg("週リセット"); render();
+});
+
+// init
+const now=new Date(); st.weekId=week(now); weekId.textContent="週ID: "+st.weekId;
+const map={1:"mon",2:"tue",3:"wed",4:"thu",5:"fri"}; st.day=map[now.getDay()]||"mon";
+loadStore();
+weekId.textContent="週ID: "+st.weekId;
+$$(".dtab",dayTabs).forEach(x=>x.classList.toggle("on",x.dataset.day===st.day));
+loadDay(st.day);
+pJs.textContent="JS: OK ✅";
+setStat("", "CSVを貼り付けて「CSV読込」を押してください。");
+render();
+})();</script></body></html>
